@@ -94,11 +94,15 @@ def inject_crm_css() -> None:
     max-width: 100% !important;
 }
 
-/* Clean Light Executive Sidebar */
+/* Clean Light Executive Sidebar (compact width when open to maximize chart/metric room) */
 [data-testid="stSidebar"] {
     background-color: #FFFFFF !important;
     border-right: 1px solid #E2E8F0 !important;
     color: #0F172A !important;
+}
+[data-testid="stSidebar"][aria-expanded="true"] {
+    min-width: 245px !important;
+    max-width: 265px !important;
 }
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
@@ -125,26 +129,48 @@ label[data-testid="stWidgetLabel"] p,
     color: #475569 !important;
 }
 
-/* Crisp White Metric Cards with Dark Ink */
+/* Crisp White Metric Cards with Dark Ink (no ellipsis clipping on Streamlit Cloud) */
 [data-testid="stMetric"] {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 10px;
-    padding: 0.72rem 0.9rem;
+    padding: 0.68rem 0.8rem;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] > div,
 [data-testid="stMetricLabel"] p {
     color: #475569 !important;
-    font-size: 0.78rem !important;
+    font-size: 0.76rem !important;
     font-weight: 600 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.25 !important;
 }
-[data-testid="stMetricValue"] {
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] > div {
     color: #0F172A !important;
     font-weight: 800 !important;
-    font-size: 1.38rem !important;
+    font-size: 1.24rem !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.2 !important;
 }
-[data-testid="stMetricDelta"] {
-    font-size: 0.76rem !important;
+[data-testid="stMetricDelta"],
+[data-testid="stMetricDelta"] > div {
+    font-size: 0.72rem !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+[data-testid="stDownloadButton"] button,
+[data-testid="stDownloadButton"] button p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.25 !important;
 }
 
 /* Brand Header Banner */

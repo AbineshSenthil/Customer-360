@@ -37,7 +37,7 @@ Mid-market telecommunications retention teams face chronic recurring revenue ero
 **Project 7 (Group 7)** delivers an end-to-end **Customer 360: Churn Prediction, Segmentation & Next-Best-Action (NBA)** decision-support platform designed for a telecom **CRM & Retention Operations Manager** and front-line **Retention Care Specialists**:
 
 - Unifies **5 heterogeneous operational feeds** (`123,818` raw operational rows + `7,043` isolated labels) into a leakage-free **PySpark 4.3.0 Medallion Lakehouse** (`Bronze → Silver → Gold`).
-- Benchmarks **6 calibrated churn models** with additive **TreeExplainer SHAP** reason codes and an explicit **Observed-Only vs. Full-C360 zero-leakage ablation** ($\Delta\text{ROC-AUC} = -0.0009$).
+- Benchmarks **6 calibrated churn models** with additive **TreeExplainer SHAP** reason codes and an explicit **Observed-Only vs. Full-C360 zero-leakage ablation** (`ΔROC-AUC = -0.0009`).
 - Enforces **6 transparent Value × Risk business segments** and hard **Do-Not-Contact (DNC)** + **30-day contact cooldown** guardrails (`0` violations across `2,225` suppressed accounts).
 - Serves a **6-view Streamlit CRM Workbench** with live SQLite disposition logging and a **`statsmodels` A/B Experiment Power & MDE Designer** so commercial spend is validated causally before scaling.
 
@@ -53,7 +53,7 @@ Mid-market telecommunications retention teams face chronic recurring revenue ero
 | **KPI-6** | Champion Holdout ROC-AUC & PR-AUC | **ROC 0.8461 \| PR 0.6584** | vs. Rule Baseline ROC `0.8319` / PR `0.6252` (`LightGBM`) | Prediction (Model) |
 | **KPI-7** | Top-500 Targeting Lift & Precision@500 | **3.01× Lift (80.0% Prec)** | Recall@500 `21.4%` \| vs. Rule Lift `2.94×` | Prediction (Model) |
 | **KPI-8** | Probability Calibration Quality | **ECE 0.0226 \| Brier 0.1373** | Improved from raw ECE `0.1360` (`-83.4%`) / Brier `0.1610` | Prediction (Model) |
-| **KPI-9** | Guardrail Suppression & Policy Compliance | **2,225 Suppressed (0 Violations)** | DNC: `631` \| Cooldown $\le 30\text{d}$: `1,594` \| Eligible: `4,818` | Synthetic (Documented) |
+| **KPI-9** | Guardrail Suppression & Policy Compliance | **2,225 Suppressed (0 Violations)** | DNC: `631` \| Cooldown `<= 30d`: `1,594` \| Eligible: `4,818` | Synthetic (Documented) |
 | **KPI-10** | Simulated Top-500 Net Retained 12m Value | **$50,159 (Non-Causal, 20% Base)** | `10%` Cons: `$15,484` \| `30%` Opt: `$84,833` (`$19,190` cost) | Simulated (Non-Causal) |
 
 ---
@@ -172,7 +172,7 @@ Deterministic **Stratified 60/20/20 Split** (`Train = 4,225`, `Val = 1,409`, `Te
 | XGBoost (Balanced) | 0.8300 | 0.8455 | 0.6589 | `0.1608 → 0.1374` | `0.1349 → 0.0216` | 81.0% | 21.7% | 3.05× |
 | LightGBM + In-Fold SMOTE *(Honest Exp.)* | 0.8226 | 0.8402 | 0.6436 | `0.1431 → 0.1400` | `0.0536 → 0.0265` | 78.0% | 20.9% | 2.94× |
 
-- **Zero-Leakage Ablation Proof:** Observed-IBM-Only (`24` features, Holdout ROC-AUC `0.8470`, Lift@500 `3.01×`) vs. Full-C360 (`44` features, ROC-AUC `0.8461`, Lift@500 `3.01×`) yields **$\Delta\text{ROC-AUC} = -0.0009$** ($|\Delta| < 0.05 \rightarrow$ **PASS**).
+- **Zero-Leakage Ablation Proof:** Observed-IBM-Only (`24` features, Holdout ROC-AUC `0.8470`, Lift@500 `3.01×`) vs. Full-C360 (`44` features, ROC-AUC `0.8461`, Lift@500 `3.01×`) yields **`ΔROC-AUC = -0.0009`** (`|Δ| < 0.05` → **PASS**).
 - **SHAP Explainability:** All **top-9 global SHAP drivers** are authentic `OBSERVED_IBM_PUBLIC` features (`Contract` `0.776`, `tenure` `0.377`, `PaymentMethod` `0.185`, `InternetService` `0.174`, `TechSupport` `0.172`, `OnlineSecurity` `0.140`), with plain-English top-3 reason codes stored per customer.
 - **Tenure-Cohort Robustness (Holdout):** `0–12m` AUC `0.7863`, `13–24m` AUC `0.8377`, `25–48m` AUC `0.7777`, `49m+` AUC `0.8313`.
 
@@ -196,9 +196,9 @@ The live **Streamlit CRM Workbench** (`app/streamlit_app.py`) renders a forced l
 ## 8. Testing and Governance
 
 - **Automated Verification (`29 / 29 pytest PASSED` in `49.09 s`, `10 / 10 UATs PASS`):** Covers PySpark unit transforms (`6/6`), raw immutability + data quality + leakage/replay (`8/8`), ML splits + calibration + exact `7,043/7,043` Gold-vs-NBA eligibility parity + A/B balance (`7/7`), and isolated FastAPI `TestClient` (`75–95 ms` p95) + headless Streamlit `AppTest` (`8/8`).
-- **Subgroup Fairness Audit (Holdout Test, K=500 cutoff $p \ge 0.6598$):**
+- **Subgroup Fairness Audit (Holdout Test, K=500 cutoff `p >= 0.6598`):**
 
-| Attribute | Subgroups (`n_test`) | Obs. Churn | $\Delta\text{TPR}$ | $\Delta\text{FPR}$ | DPR | Governance Status |
+| Attribute | Subgroups (`n_test`) | Obs. Churn | ΔTPR | ΔFPR | DPR | Governance Status |
 | :--- | :--- | :---: | ---: | ---: | ---: | :--- |
 | **`gender`** | Female (`716`) / Male (`693`) | `25.7% / 27.4%` | `0.62 pp` | `0.31 pp` | `0.985` | **PASS** |
 | **`SeniorCitizen`** | Non-Senior (`1,175`) / Senior (`234`) | `23.7% / 40.6%` | `1.82 pp` | `0.93 pp` | `0.657` | Monitored (`4.62 pp` calib gap queued for Phase 1) |
@@ -213,7 +213,7 @@ The live **Streamlit CRM Workbench** (`app/streamlit_app.py`) renders a forced l
 
 ### Transparent 6-Segment Value × Risk Policy (`7,043` Subscribers)
 
-| Business Segment | Customers (%) | Eligible / Suppressed | Obs. Churn | Mean $p$ | Total ARR | Exp. 12m Value at Risk |
+| Business Segment | Customers (%) | Eligible / Suppressed | Obs. Churn | Mean p | Total ARR | Exp. 12m Value at Risk |
 | :--- | ---: | :---: | ---: | ---: | ---: | ---: |
 | **VIP At-Risk** | `588` (`8.3%`) | `363 / 225` | `69.7%` | `61.7%` | `$674,931` | `$415,549` |
 | **Core At-Risk** | `814` (`11.6%`) | `504 / 310` | `67.6%` | `62.1%` | `$711,188` | `$442,982` |
@@ -224,7 +224,7 @@ The live **Streamlit CRM Workbench** (`app/streamlit_app.py`) renders a forced l
 
 - **Non-Causal Top-500 Sensitivity (`$19,190` Action Cost, `$346,743` Exp. 12m Exposure):**
   - Conservative (`10%` save): **`$15,484`** net 12m ARR (`0.81×` ROI) | Base (`20%` save): **`$50,159`** (`2.61×` ROI) | Optimistic (`30%` save): **`$84,833`** (`4.42×` ROI).
-- **Causal A/B Holdout Experiment (`statsmodels.stats.power.NormalIndPower`, $\alpha=0.05$, 80% power):** Balanced 50/50 stratified split over all `1,870` actionable eligible accounts (`935` Treatment / `935` Control, `max |SMD| = 0.0248`, `min χ² p = 0.0992`) delivers **`6.46 pp` MDE** in 1 cycle (`1,565`/arm for `5 pp` MDE across 2 cycles).
+- **Causal A/B Holdout Experiment (`statsmodels.stats.power.NormalIndPower`, `α = 0.05`, 80% power):** Balanced 50/50 stratified split over all `1,870` actionable eligible accounts (`935` Treatment / `935` Control, `max |SMD| = 0.0248`, `min χ² p = 0.0992`) delivers **`6.46 pp` MDE** in 1 cycle (`1,565`/arm for `5 pp` MDE across 2 cycles).
 - **Cloud Cost Scaling:** `$0/month` locally; scaling to a 250k-subscriber mid-market carrier costs **~$150/month on AWS** or **~$142/month on GCP** (`~$95–$105/month` with spot/business-hours scaling).
 
 ---
