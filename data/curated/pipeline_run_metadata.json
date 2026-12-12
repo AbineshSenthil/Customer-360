@@ -1,0 +1,256 @@
+{
+  "run_id": "run_20261212T064938Z_e70d92",
+  "run_mode": "CANONICAL_BATCH_BUILD",
+  "status": "SUCCESS",
+  "project_name": "Project 7 \u2014 Customer 360: Churn Prediction, Segmentation & Next-Best-Action",
+  "group_name": "Group 7",
+  "as_of_date": "2025-12-31",
+  "random_seed": 42,
+  "started_at_utc": "2026-12-12T06:49:38.536492+00:00",
+  "completed_at_utc": "2026-12-12T06:50:14.166050+00:00",
+  "total_duration_seconds": 35.63,
+  "stage_timings_seconds": {
+    "bronze_ibm_ingest_sec": 0.0,
+    "source_feed_generation_sec": 0.986,
+    "bronze_to_silver_spark_sec": 19.188,
+    "silver_to_gold_spark_sec": 10.407
+  },
+  "runtime_environment": {
+    "java_home": "C:\\Program Files\\Java\\jdk-25",
+    "java_source": "discovered_jdk (jdk-25)",
+    "java_version": "java version \"25.0.1\" 2025-10-21 LTS",
+    "python_executable": "C:\\Users\\Abinesh S\\Customer 360\\.venv\\Scripts\\python.exe",
+    "python_version": "3.11.9",
+    "pyspark_version": "4.3.0"
+  },
+  "raw_manifest": {
+    "source_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "row_count": 7043,
+    "column_count": 21
+  },
+  "sources_generation": {
+    "random_seed": 42,
+    "as_of_date": "2025-12-31",
+    "zero_leakage_enforced": true,
+    "churn_labels_snapshot": {
+      "total_rows": 7043,
+      "churn_yes_count": 1869,
+      "churn_no_count": 5174
+    },
+    "crm_profiles": {
+      "valid_unique_customers": 7043,
+      "duplicate_rows_injected": 106,
+      "noisy_key_rows_in_latest": 270,
+      "malformed_rows_injected": 5,
+      "total_rows": 7154
+    },
+    "usage_monthly": {
+      "valid_rows": 42258,
+      "malformed_rows_injected": 6,
+      "total_rows": 42264
+    },
+    "billing_invoices": {
+      "valid_rows": 42258,
+      "malformed_rows_injected": 6,
+      "total_rows": 42264
+    },
+    "support_tickets": {
+      "valid_pre_cutoff_tickets": 19627,
+      "leakage_post_cutoff_injected": 30,
+      "leakage_cancellation_injected": 20,
+      "malformed_rows_injected": 4,
+      "total_rows": 19681
+    },
+    "campaign_history": {
+      "valid_touches": 12451,
+      "customers_with_dnc": 631,
+      "malformed_rows_injected": 4,
+      "total_rows": 12455
+    },
+    "total_malformed_rows_injected": 25,
+    "total_leakage_test_rows_injected": 50
+  },
+  "bronze_to_silver": {
+    "bronze_counts": {
+      "crm_profiles": 7154,
+      "usage_monthly": 42264,
+      "billing_invoices": 42264,
+      "support_tickets": 19681,
+      "campaign_history": 12455,
+      "churn_labels_snapshot": 7043
+    },
+    "quarantine_counts": {
+      "crm_profiles": 5,
+      "usage_monthly": 6,
+      "billing_invoices": 6,
+      "support_tickets": 4,
+      "campaign_history": 4,
+      "total_malformed_quarantined": 25,
+      "leakage_blocked_events": 50
+    },
+    "entity_resolution_and_dedup": {
+      "normalization_sql": "UPPER(TRIM(REGEXP_REPLACE(raw_id, '[^A-Za-z0-9]', '')))",
+      "crm_pre_dedup_valid_rows": 7149,
+      "crm_duplicates_removed": 106,
+      "crm_noisy_keys_normalized": 270,
+      "total_charges_blank_repaired_count": 11,
+      "crosswalk_total_mappings": 44267,
+      "crosswalk_distinct_entities": 7043,
+      "unmatched_entities": 0,
+      "entity_match_rate_pct": 100.0
+    },
+    "silver_counts": {
+      "silver_crm_profiles": 7043,
+      "silver_usage_monthly": 42258,
+      "silver_billing_invoices": 42258,
+      "silver_support_tickets": 19627,
+      "silver_campaign_history": 12451,
+      "silver_churn_labels": 7043,
+      "silver_entity_crosswalk": 44267
+    },
+    "leakage_guard_audit": {
+      "as_of_date": "2025-12-31",
+      "audited_at_utc": "2026-12-12T06:49:44.160781+00:00",
+      "rules_enforced": [
+        "event_date <= 2025-12-31 across all temporal feeds (usage, billing, support, campaign)",
+        "Exclude support_tickets where LOWER(TRIM(category)) == 'cancellation'",
+        "Exclude support_tickets where cancellation_date IS NOT NULL",
+        "Churn ground truth isolated in silver_churn_labels and excluded from all feature tables"
+      ],
+      "dropped_by_table": {
+        "usage_monthly": {
+          "post_cutoff_dropped": 0
+        },
+        "billing_invoices": {
+          "post_cutoff_dropped": 0
+        },
+        "support_tickets": {
+          "post_cutoff_dropped": 30,
+          "cancellation_dropped": 20,
+          "both_rules_dropped": 0,
+          "total_dropped": 50
+        },
+        "campaign_history": {
+          "post_cutoff_dropped": 0
+        }
+      },
+      "totals": {
+        "post_cutoff_dropped": 30,
+        "cancellation_dropped": 20,
+        "both_rules_dropped": 0,
+        "total_leakage_dropped": 50
+      },
+      "post_filter_verification": {
+        "remaining_post_cutoff_rows": 0,
+        "remaining_cancellation_rows": 0,
+        "passed": true
+      }
+    }
+  },
+  "silver_to_gold": {
+    "gold_row_count": 7043,
+    "gold_distinct_customers": 7043,
+    "gold_column_count": 53,
+    "gold_columns": [
+      "customer_id",
+      "customer_id_display",
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "tenure",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "MonthlyCharges",
+      "TotalCharges",
+      "total_charges_was_blank",
+      "service_bundle_count",
+      "has_security_or_support_addon",
+      "charge_per_service",
+      "tenure_band",
+      "annualized_revenue",
+      "cltv_estimate_24m",
+      "avg_data_gb_3m",
+      "avg_voice_minutes_3m",
+      "avg_ott_sessions_3m",
+      "mom_data_gb_delta",
+      "usage_trend_ratio_1m_vs_3m",
+      "active_days_last_30d",
+      "zero_usage_months_6m",
+      "late_payment_count_6m",
+      "max_days_late_6m",
+      "avg_invoice_amount_6m",
+      "autopay_flag",
+      "bill_shock_pct",
+      "tickets_last_30d",
+      "tickets_last_90d",
+      "escalated_tickets_90d",
+      "avg_resolution_hours_90d",
+      "unresolved_ticket_flag",
+      "touches_last_30d",
+      "touches_last_90d",
+      "days_since_last_contact",
+      "dnc_flag",
+      "is_contact_eligible",
+      "Churn",
+      "churn_label",
+      "as_of_date"
+    ],
+    "headline_stats": {
+      "churn_yes_count": 1869,
+      "churn_rate": 0.2654,
+      "contact_eligible_count": 4818,
+      "dnc_flagged_count": 631,
+      "total_monthly_revenue": 456116.6,
+      "monthly_revenue_at_risk": 139130.85
+    },
+    "outputs": {
+      "customer_360_gold": {
+        "path": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\customer_360_gold",
+        "rows": 7043,
+        "writer": "pyarrow_fallback",
+        "partition_cols": [
+          "Contract"
+        ]
+      },
+      "kpi_observed_summary": {
+        "path": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\kpi_observed_summary.parquet",
+        "rows": 12,
+        "writer": "pyarrow_fallback",
+        "partition_cols": []
+      },
+      "churn_drivers_summary": {
+        "path": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\churn_drivers_summary.parquet",
+        "rows": 31,
+        "writer": "pyarrow_fallback",
+        "partition_cols": []
+      },
+      "customer_history_monthly": {
+        "path": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\customer_history_monthly.parquet",
+        "rows": 42258,
+        "writer": "pyarrow_fallback",
+        "partition_cols": []
+      },
+      "feature_provenance_json": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\feature_provenance.json",
+      "sqlite_db": {
+        "sqlite_path": "C:\\Users\\Abinesh S\\Customer 360\\data\\curated\\crm_app.db",
+        "tables": {
+          "customer_360": 7043,
+          "campaign_outcomes": 0,
+          "pipeline_runs": 2
+        }
+      }
+    }
+  }
+}

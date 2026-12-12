@@ -1,0 +1,114 @@
+{
+  "k": 4,
+  "random_state": 42,
+  "status_note": "Exploratory behavioral diagnostic ONLY \u2014 transparent Value x Risk business segments govern all Next-Best-Action decisions and capacity queues.",
+  "provenance": "PREDICTION_CHURN_MODEL",
+  "features_used": [
+    "tenure",
+    "MonthlyCharges",
+    "service_bundle_count",
+    "avg_data_gb_3m",
+    "tickets_last_90d",
+    "late_payment_count_6m",
+    "usage_trend_ratio_1m_vs_3m",
+    "churn_prob_calibrated"
+  ],
+  "silhouette_score": 0.2732,
+  "inertia": 30168.57,
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "persona_label": "C0: High-Spend Fragile Fiber",
+      "customer_count": 2240,
+      "pct_of_portfolio": 0.318,
+      "observed_churn_rate": 0.5638,
+      "mean_churn_prob": 0.5335,
+      "mean_monthly_charges": 76.14,
+      "mean_tenure_months": 13.0,
+      "mean_service_bundle_count": 3.97,
+      "mean_tickets_90d": 1.93,
+      "mean_data_gb_3m": 177.1
+    },
+    {
+      "cluster_id": 1,
+      "persona_label": "C1: Low-Tenure Basic / Price-Sensitive",
+      "customer_count": 252,
+      "pct_of_portfolio": 0.0358,
+      "observed_churn_rate": 0.2579,
+      "mean_churn_prob": 0.262,
+      "mean_monthly_charges": 54.02,
+      "mean_tenure_months": 27.3,
+      "mean_service_bundle_count": 3.34,
+      "mean_tickets_90d": 1.37,
+      "mean_data_gb_3m": 67.2
+    },
+    {
+      "cluster_id": 2,
+      "persona_label": "C2: High-Value Long-Tenure Multi-Bundle",
+      "customer_count": 2342,
+      "pct_of_portfolio": 0.3325,
+      "observed_churn_rate": 0.1289,
+      "mean_churn_prob": 0.1381,
+      "mean_monthly_charges": 87.84,
+      "mean_tenure_months": 54.4,
+      "mean_service_bundle_count": 6.48,
+      "mean_tickets_90d": 1.29,
+      "mean_data_gb_3m": 196.2
+    },
+    {
+      "cluster_id": 3,
+      "persona_label": "C3: Low-Friction Stable Base",
+      "customer_count": 2209,
+      "pct_of_portfolio": 0.3136,
+      "observed_churn_rate": 0.1082,
+      "mean_churn_prob": 0.124,
+      "mean_monthly_charges": 29.98,
+      "mean_tenure_months": 29.2,
+      "mean_service_bundle_count": 1.94,
+      "mean_tickets_90d": 0.89,
+      "mean_data_gb_3m": 25.1
+    }
+  ],
+  "crosstab_vs_business_segments": [
+    {
+      "kmeans_persona_label": "C0: High-Spend Fragile Fiber",
+      "VIP At-Risk": 559,
+      "Core At-Risk": 778,
+      "Low-Value At-Risk": 139,
+      "High-Value Watchlist": 188,
+      "Growth Nurture": 460,
+      "Loyal Champions": 116,
+      "total": 2240
+    },
+    {
+      "kmeans_persona_label": "C1: Low-Tenure Basic / Price-Sensitive",
+      "VIP At-Risk": 7,
+      "Core At-Risk": 34,
+      "Low-Value At-Risk": 10,
+      "High-Value Watchlist": 15,
+      "Growth Nurture": 39,
+      "Loyal Champions": 147,
+      "total": 252
+    },
+    {
+      "kmeans_persona_label": "C2: High-Value Long-Tenure Multi-Bundle",
+      "VIP At-Risk": 22,
+      "Core At-Risk": 0,
+      "Low-Value At-Risk": 0,
+      "High-Value Watchlist": 327,
+      "Growth Nurture": 55,
+      "Loyal Champions": 1938,
+      "total": 2342
+    },
+    {
+      "kmeans_persona_label": "C3: Low-Friction Stable Base",
+      "VIP At-Risk": 0,
+      "Core At-Risk": 2,
+      "Low-Value At-Risk": 31,
+      "High-Value Watchlist": 0,
+      "Growth Nurture": 282,
+      "Loyal Champions": 1894,
+      "total": 2209
+    }
+  ]
+}

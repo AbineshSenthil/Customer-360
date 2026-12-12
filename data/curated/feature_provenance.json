@@ -1,0 +1,280 @@
+{
+  "as_of_date": "2025-12-31",
+  "generated_at_utc": "2026-12-12T06:50:13.536145+00:00",
+  "usage_end_month": "2025-12",
+  "taxonomy": {
+    "observed": "OBSERVED_IBM_PUBLIC",
+    "synthetic": "SYNTHETIC_DOCUMENTED",
+    "estimate": "ESTIMATE_CLTV_PROXY",
+    "prediction": "PREDICTION_CHURN_MODEL",
+    "simulated_scenario": "SIMULATED_SCENARIO_NON_CAUSAL"
+  },
+  "gold_column_count": 53,
+  "columns": {
+    "customer_id": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Canonical alphanumeric normalized customer key"
+    },
+    "customer_id_display": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Standard IBM display key (XXXX-YYYYY)"
+    },
+    "gender": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Customer gender (IBM public sample)"
+    },
+    "SeniorCitizen": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Senior citizen indicator (0/1)"
+    },
+    "Partner": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Partner status (Yes/No)"
+    },
+    "Dependents": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Dependents indicator (Yes/No)"
+    },
+    "tenure": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Customer tenure in months"
+    },
+    "PhoneService": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Active phone service (Yes/No)"
+    },
+    "MultipleLines": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Multiple phone lines status"
+    },
+    "InternetService": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Internet tier (DSL, Fiber optic, No)"
+    },
+    "OnlineSecurity": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Online security add-on status"
+    },
+    "OnlineBackup": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Online backup add-on status"
+    },
+    "DeviceProtection": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Device protection add-on status"
+    },
+    "TechSupport": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Tech support add-on status"
+    },
+    "StreamingTV": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Streaming TV add-on status"
+    },
+    "StreamingMovies": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Streaming movies add-on status"
+    },
+    "Contract": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Contract term (Month-to-month, One year, Two year) \u2014 Gold partition key"
+    },
+    "PaperlessBilling": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Paperless billing indicator (Yes/No)"
+    },
+    "PaymentMethod": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Customer payment method"
+    },
+    "MonthlyCharges": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Observed monthly recurring charge (USD)"
+    },
+    "TotalCharges": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Observed cumulative charges cleaned (blank tenure=0 set to 0.0)"
+    },
+    "total_charges_was_blank": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_crm_profiles",
+      "description": "Data quality indicator (1 if raw TotalCharges was blank)"
+    },
+    "service_bundle_count": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "derived_from_observed",
+      "description": "Count of active core & add-on services (0-9)"
+    },
+    "has_security_or_support_addon": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "derived_from_observed",
+      "description": "1 if OnlineSecurity='Yes' OR TechSupport='Yes', else 0"
+    },
+    "charge_per_service": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "derived_from_observed",
+      "description": "MonthlyCharges divided by max(service_bundle_count, 1)"
+    },
+    "tenure_band": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "derived_from_observed",
+      "description": "Tenure cohort bucket (0-6m, 7-12m, 13-24m, 25-48m, 49m+)"
+    },
+    "annualized_revenue": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "derived_from_observed",
+      "description": "MonthlyCharges * 12 (annualized recurring revenue proxy)"
+    },
+    "cltv_estimate_24m": {
+      "provenance": "ESTIMATE_CLTV_PROXY",
+      "source": "derived_cltv_proxy",
+      "description": "24-month gross margin proxy (MonthlyCharges * 24 * 0.70); transparent estimate, not observed profit"
+    },
+    "avg_data_gb_3m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Rolling 3-month average data GB used as of 2025-12"
+    },
+    "avg_voice_minutes_3m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Rolling 3-month average voice minutes as of 2025-12"
+    },
+    "avg_ott_sessions_3m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Rolling 3-month average OTT streaming sessions as of 2025-12"
+    },
+    "mom_data_gb_delta": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Month-over-month data GB change (2025-12 minus LAG 2025-11)"
+    },
+    "usage_trend_ratio_1m_vs_3m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Latest month usage divided by rolling 3-month average (usage velocity)"
+    },
+    "active_days_last_30d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Active service days in 2025-12"
+    },
+    "zero_usage_months_6m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_usage_monthly",
+      "description": "Count of silent months (active_days == 0) in 2025-07..2025-12"
+    },
+    "late_payment_count_6m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_billing_invoices",
+      "description": "Count of invoices paid late (days_late > 0) over 6 months"
+    },
+    "max_days_late_6m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_billing_invoices",
+      "description": "Maximum invoice days late over 6 months"
+    },
+    "avg_invoice_amount_6m": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_billing_invoices",
+      "description": "6-month mean billed invoice amount"
+    },
+    "autopay_flag": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_billing_invoices",
+      "description": "Automatic payment enrollment indicator (0/1)"
+    },
+    "bill_shock_pct": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_billing_invoices",
+      "description": "Pct change of latest invoice vs prior 3-month rolling average"
+    },
+    "tickets_last_30d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_support_tickets",
+      "description": "Pre-cutoff support tickets opened in last 30 days"
+    },
+    "tickets_last_90d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_support_tickets",
+      "description": "Pre-cutoff support tickets opened in last 90 days"
+    },
+    "escalated_tickets_90d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_support_tickets",
+      "description": "Escalated pre-cutoff tickets in last 90 days"
+    },
+    "avg_resolution_hours_90d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_support_tickets",
+      "description": "Mean resolution hours for tickets in last 90 days"
+    },
+    "unresolved_ticket_flag": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_support_tickets",
+      "description": "1 if customer has any Open/Pending ticket as of 2025-12-31"
+    },
+    "touches_last_30d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_campaign_history",
+      "description": "Marketing/retention contacts in last 30 days"
+    },
+    "touches_last_90d": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_campaign_history",
+      "description": "Marketing/retention contacts in last 90 days"
+    },
+    "days_since_last_contact": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_campaign_history",
+      "description": "Days elapsed between latest contact and as_of_date (999 if none)"
+    },
+    "dnc_flag": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_campaign_history",
+      "description": "Do-Not-Contact opt-out guardrail flag (0/1)"
+    },
+    "is_contact_eligible": {
+      "provenance": "SYNTHETIC_DOCUMENTED",
+      "source": "silver_campaign_history",
+      "description": "1 if dnc_flag == 0 AND days_since_last_contact > cooldown_days (30)"
+    },
+    "Churn": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_churn_labels",
+      "description": "Observed IBM target label (Yes/No) \u2014 joined ONLY at Gold assembly"
+    },
+    "churn_label": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_churn_labels",
+      "description": "Binary observed churn target (1=Yes, 0=No)"
+    },
+    "as_of_date": {
+      "provenance": "OBSERVED_IBM_PUBLIC",
+      "source": "silver_churn_labels",
+      "description": "Point-in-time feature cutoff date (2025-12-31)"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+logs/
+docs/
+reports/
+models/
+data/raw/
+data/cleaned/
+data/quarantine/
+data/curated/crm_app.db
+data/curated/simulated_refresh/

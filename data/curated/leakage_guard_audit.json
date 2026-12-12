@@ -1,0 +1,38 @@
+{
+  "as_of_date": "2025-12-31",
+  "audited_at_utc": "2026-12-12T06:49:44.160781+00:00",
+  "rules_enforced": [
+    "event_date <= 2025-12-31 across all temporal feeds (usage, billing, support, campaign)",
+    "Exclude support_tickets where LOWER(TRIM(category)) == 'cancellation'",
+    "Exclude support_tickets where cancellation_date IS NOT NULL",
+    "Churn ground truth isolated in silver_churn_labels and excluded from all feature tables"
+  ],
+  "dropped_by_table": {
+    "usage_monthly": {
+      "post_cutoff_dropped": 0
+    },
+    "billing_invoices": {
+      "post_cutoff_dropped": 0
+    },
+    "support_tickets": {
+      "post_cutoff_dropped": 30,
+      "cancellation_dropped": 20,
+      "both_rules_dropped": 0,
+      "total_dropped": 50
+    },
+    "campaign_history": {
+      "post_cutoff_dropped": 0
+    }
+  },
+  "totals": {
+    "post_cutoff_dropped": 30,
+    "cancellation_dropped": 20,
+    "both_rules_dropped": 0,
+    "total_leakage_dropped": 50
+  },
+  "post_filter_verification": {
+    "remaining_post_cutoff_rows": 0,
+    "remaining_cancellation_rows": 0,
+    "passed": true
+  }
+}

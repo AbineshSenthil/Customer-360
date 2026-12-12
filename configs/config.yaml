@@ -1,0 +1,58 @@
+project_name: "Project 7 — Customer 360: Churn Prediction, Segmentation & Next-Best-Action"
+group_name: "Group 7"
+as_of_date: "2025-12-31"
+random_seed: 42
+default_capacity_k: 500
+cooldown_days: 30
+scenario_save_rates:
+  - 0.10
+  - 0.20
+  - 0.30
+
+dataset:
+  name: "IBM Telco Customer Churn"
+  primary_url: "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+  fallback_urls:
+    - "https://raw.githubusercontent.com/blastchar/telco-customer-churn/master/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+    - "https://raw.githubusercontent.com/treselle-systems/customer_churn_analysis/master/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  license: "Apache-2.0 / IBM Cognos Analytics Sample Data"
+  expected_rows: 7043
+  expected_cols: 21
+
+paths:
+  raw: "data/raw"
+  raw_ibm_csv: "data/raw/ibm_telco_churn_original.csv"
+  raw_manifest: "data/raw/raw_manifest.json"
+  sources: "data/raw/sources"
+  quarantine: "data/quarantine"
+  cleaned: "data/cleaned"
+  curated: "data/curated"
+  gold_customer_360: "data/curated/customer_360_gold"
+  gold_kpi_summary: "data/curated/kpi_observed_summary.parquet"
+  gold_churn_drivers: "data/curated/churn_drivers_summary.parquet"
+  gold_customer_history: "data/curated/customer_history_monthly.parquet"
+  leakage_audit: "data/curated/leakage_guard_audit.json"
+  feature_provenance: "data/curated/feature_provenance.json"
+  pipeline_metadata: "data/curated/pipeline_run_metadata.json"
+  sqlite_db: "data/curated/crm_app.db"
+  models: "models"
+  figures: "reports/figures"
+  logs: "logs"
+  pipeline_log: "logs/pipeline.log"
+
+pipeline:
+  spark_app_name: "Customer360_Group7_Pipeline"
+  spark_master: "local[*]"
+  shuffle_partitions: 8
+  history_months: 6
+  usage_start_month: "2025-07"
+  usage_end_month: "2025-12"
+  cltv_horizon_months: 24
+  cltv_gross_margin: 0.70
+
+provenance_taxonomy:
+  observed: "OBSERVED_IBM_PUBLIC"
+  synthetic: "SYNTHETIC_DOCUMENTED"
+  estimate: "ESTIMATE_CLTV_PROXY"
+  prediction: "PREDICTION_CHURN_MODEL"
+  simulated_scenario: "SIMULATED_SCENARIO_NON_CAUSAL"

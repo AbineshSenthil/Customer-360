@@ -1,0 +1,236 @@
+{
+  "generated_at_utc": "2026-12-12T07:03:56.278618+00:00",
+  "baseline_churn_rate_actionable_pool": 0.5011,
+  "available_actionable_eligible_pool": 1870,
+  "alpha": 0.05,
+  "power": 0.8,
+  "mde_achievable_at_pool_50_50": 0.064614,
+  "required_n_per_arm_for_5pp_mde": 1565,
+  "power_curve": [
+    {
+      "mde_abs": 0.01,
+      "mde_pct_points": 1.0,
+      "mde_relative_pct": 2.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4911,
+      "cohens_h": 0.02,
+      "required_n_per_arm": 39241,
+      "required_n_treatment": 39241,
+      "required_total_n": 78482,
+      "power_at_available_pool": 0.0717,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.02,
+      "mde_pct_points": 2.0,
+      "mde_relative_pct": 4.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4811,
+      "cohens_h": 0.04,
+      "required_n_per_arm": 9807,
+      "required_n_treatment": 9807,
+      "required_total_n": 19614,
+      "power_at_available_pool": 0.1391,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.03,
+      "mde_pct_points": 3.0,
+      "mde_relative_pct": 6.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4711,
+      "cohens_h": 0.06,
+      "required_n_per_arm": 4356,
+      "required_n_treatment": 4356,
+      "required_total_n": 8712,
+      "power_at_available_pool": 0.2546,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.04,
+      "mde_pct_points": 4.0,
+      "mde_relative_pct": 8.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4611,
+      "cohens_h": 0.0801,
+      "required_n_per_arm": 2448,
+      "required_n_treatment": 2448,
+      "required_total_n": 4896,
+      "power_at_available_pool": 0.4097,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.05,
+      "mde_pct_points": 5.0,
+      "mde_relative_pct": 10.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4511,
+      "cohens_h": 0.1002,
+      "required_n_per_arm": 1565,
+      "required_n_treatment": 1565,
+      "required_total_n": 3130,
+      "power_at_available_pool": 0.5815,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.06,
+      "mde_pct_points": 6.0,
+      "mde_relative_pct": 12.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4411,
+      "cohens_h": 0.1203,
+      "required_n_per_arm": 1086,
+      "required_n_treatment": 1086,
+      "required_total_n": 2172,
+      "power_at_available_pool": 0.7391,
+      "feasible": false
+    },
+    {
+      "mde_abs": 0.08,
+      "mde_pct_points": 8.0,
+      "mde_relative_pct": 16.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4211,
+      "cohens_h": 0.1607,
+      "required_n_per_arm": 609,
+      "required_n_treatment": 609,
+      "required_total_n": 1218,
+      "power_at_available_pool": 0.935,
+      "feasible": true
+    },
+    {
+      "mde_abs": 0.1,
+      "mde_pct_points": 10.0,
+      "mde_relative_pct": 20.0,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.4011,
+      "cohens_h": 0.2013,
+      "required_n_per_arm": 388,
+      "required_n_treatment": 388,
+      "required_total_n": 776,
+      "power_at_available_pool": 0.9916,
+      "feasible": true
+    },
+    {
+      "mde_abs": 0.12,
+      "mde_pct_points": 12.0,
+      "mde_relative_pct": 23.9,
+      "baseline_churn_rate": 0.5011,
+      "target_treatment_churn_rate": 0.3811,
+      "cohens_h": 0.2423,
+      "required_n_per_arm": 268,
+      "required_n_treatment": 268,
+      "required_total_n": 536,
+      "power_at_available_pool": 0.9995,
+      "feasible": true
+    }
+  ],
+  "stratified_balance_check": {
+    "seed": 42,
+    "segment_col": "segment_name",
+    "requested_treatment_ratio": 0.5,
+    "actual_treatment_ratio": 0.5,
+    "input_rows": 1870,
+    "ineligible_filtered_out": 0,
+    "total_assigned": 1870,
+    "n_treatment": 935,
+    "n_control": 935,
+    "max_abs_smd": 0.0248,
+    "min_chi2_p_value": 0.0992,
+    "overall_balance_passed": true,
+    "strata_allocation": [
+      {
+        "stratum": "Core At-Risk",
+        "total": 504,
+        "treatment": 252,
+        "control": 252,
+        "treatment_share": 0.5
+      },
+      {
+        "stratum": "Growth Nurture",
+        "total": 537,
+        "treatment": 268,
+        "control": 269,
+        "treatment_share": 0.4991
+      },
+      {
+        "stratum": "High-Value Watchlist",
+        "total": 342,
+        "treatment": 171,
+        "control": 171,
+        "treatment_share": 0.5
+      },
+      {
+        "stratum": "Low-Value At-Risk",
+        "total": 124,
+        "treatment": 62,
+        "control": 62,
+        "treatment_share": 0.5
+      },
+      {
+        "stratum": "VIP At-Risk",
+        "total": 363,
+        "treatment": 182,
+        "control": 181,
+        "treatment_share": 0.5014
+      }
+    ],
+    "numeric_balance": [
+      {
+        "covariate": "churn_prob_calibrated",
+        "treatment_mean": 0.5015,
+        "control_mean": 0.5007,
+        "smd": 0.0058,
+        "abs_smd": 0.0058,
+        "balanced_smd_lt_0_10": true
+      },
+      {
+        "covariate": "MonthlyCharges",
+        "treatment_mean": 73.5135,
+        "control_mean": 74.1222,
+        "smd": -0.0248,
+        "abs_smd": 0.0248,
+        "balanced_smd_lt_0_10": true
+      },
+      {
+        "covariate": "annualized_revenue",
+        "treatment_mean": 882.1624,
+        "control_mean": 889.4663,
+        "smd": -0.0248,
+        "abs_smd": 0.0248,
+        "balanced_smd_lt_0_10": true
+      },
+      {
+        "covariate": "tenure",
+        "treatment_mean": 16.5433,
+        "control_mean": 16.4984,
+        "smd": 0.0025,
+        "abs_smd": 0.0025,
+        "balanced_smd_lt_0_10": true
+      }
+    ],
+    "categorical_balance": [
+      {
+        "covariate": "segment_name",
+        "chi2_statistic": 0.0046,
+        "degrees_of_freedom": 4,
+        "p_value": 1.0,
+        "balanced_p_ge_0_05": true
+      },
+      {
+        "covariate": "Contract",
+        "chi2_statistic": 0.6399,
+        "degrees_of_freedom": 1,
+        "p_value": 0.4238,
+        "balanced_p_ge_0_05": true
+      },
+      {
+        "covariate": "InternetService",
+        "chi2_statistic": 4.621,
+        "degrees_of_freedom": 2,
+        "p_value": 0.0992,
+        "balanced_p_ge_0_05": true
+      }
+    ]
+  }
+}
